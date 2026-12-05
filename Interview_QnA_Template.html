@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Interview Questions and Answers</title>
+<!--
+  FOR CLAUDE: HOW TO FILL THIS PAGE
+  1. Change only the style block marked "THE STUDENT'S STYLE" and the data block marked "THE STUDENT'S ANSWERS" (and add a font link in the head if the fonts need one).
+  2. THE STUDENT'S STYLE: replace the values with the colours and fonts from My_Style_Guide.md (or paste the variables from My_Style_Tokens.css). Add a font link in the head if the fonts need one. You can change the layout feel too (corners, spacing, textures), so the page looks like the student's own work.
+  3. THE STUDENT'S ANSWERS: fill every field from Case_Study_Source.md and How_I_Speak.md, in the student's own spoken words. Never invent a fact. Leave a field as an empty string "" if there is nothing for it, and the page hides it.
+  4. "images" is a list of real screens from the images folder, each with its caption, for example {src: "images/M3-rev3-02.jpg", caption: "The final home screen"}. If you can read the image files, you may put them inside the page as data URLs so the page opens anywhere.
+  6. Open [YOUR WORDS: ...] and [CHECK: ...] marks stay in the text; the page shows them as coloured chips, so the student sees what is still missing.
+  5. Keep the 5 main questions first, in their order. Add as many bank questions as the student needs.
+-->
+<style>
+/* ===== THE STUDENT'S STYLE (change these) ===== */
+:root{
+  --bg:#F6F4EF;          /* page background */
+  --card:#FFFFFF;        /* card background */
+  --ink:#1D1D1B;         /* main text */
+  --muted:#6B6A66;       /* small text */
+  --accent:#3B5BDB;      /* the student's accent colour */
+  --accent-soft:#E7ECFB; /* a light tint of the accent */
+  --line:#E3E0D8;        /* borders */
+  --font-head: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius:14px;
+}
+/* ===== the page (normally no need to change) ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+header{margin-bottom:28px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--font-head);font-size:clamp(30px,6vw,46px);line-height:1.1;margin:8px 0 10px}
+.sub{color:var(--muted);margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:14px;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:999px}
+.howto{background:var(--accent-soft);border-radius:var(--radius);padding:14px 18px;margin:20px 0 26px;font-size:15px}
+.tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools{display:flex;gap:8px;margin:-6px 0 16px;flex-wrap:wrap}
+.tools button,.tools input{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:10px}
+.tools input{flex:1;min-width:180px}
+.tools button{cursor:pointer}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 14px;overflow:hidden}
+.q summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.q summary::-webkit-details-marker{display:none}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.qt{font-family:var(--font-head);font-size:21px;line-height:1.3}
+.qtype{display:block;font-family:var(--font-body);font-size:13px;color:var(--muted);margin-top:4px}
+.body{padding:0 20px 20px 68px}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.answer{border-left:3px solid var(--accent);padding:2px 0 2px 14px;white-space:pre-line}
+.story{font-size:15px}
+.shot{margin-top:6px}
+.shot img{max-width:260px;width:100%;border:1px solid var(--line);border-radius:12px;display:block}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.asked{font-size:15px;color:var(--muted);font-style:italic}
+.opening{font-weight:600}
+.shots{display:flex;flex-wrap:wrap;gap:14px}
+.mark{display:inline;background:#FFF1B8;color:#5A4500;border-radius:6px;padding:1px 6px;font-size:.92em}
+.follow{background:var(--bg);border-radius:10px;padding:10px 14px;font-size:15px}
+.follow b{display:block}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+@media (max-width:560px){.body{padding:0 16px 18px 16px}.q summary{padding:16px}.qt{font-size:19px}}
+@media print{.tabs,.tools{display:none}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker" id="kicker"></div>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="links" id="links"></div>
+  </header>
+  <div class="howto" id="howto"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="main">The 5 questions</button>
+    <button role="tab" aria-selected="false" data-tab="bank">More questions</button>
+    <button role="tab" aria-selected="false" data-tab="all">All</button>
+  </div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search a word in the questions and answers">
+    <button id="openAll" type="button">Open all</button>
+    <button id="closeAll" type="button">Close all</button>
+  </div>
+  <div id="list"></div>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ===== THE STUDENT'S ANSWERS (fill these) ===== */
+const PAGE = {
+  name: "[Your name]",
+  project: "[Your project title, as in your long format case study]",
+  role: "[The kind of role you want, for example Product Designer]",
+  links: [
+    {label: "Long format case study", url: ""},
+    {label: "Video case study", url: ""},
+    {label: "Presentation", url: ""},
+    {label: "LinkedIn", url: ""}
+  ],
+  howto: "Read this before every interview. These are my answers in my own words. On the day I will not say them word for word. I remember the moment, the decision and the stop."
+};
+
+const QUESTIONS = [
+  /* The 5 questions, in this order. "main": true keeps them in the first tab. */
+  {
+    main: true,
+    question: "Tell me about yourself.",
+    type: "The opening: my epiphany hit",
+    askedAs: "[How interviewers usually ask it]",
+    checking: "[What the interviewer is really checking with this question]",
+    opening: "[My opening line, in my own words]",
+    answer: "[My answer, in my own spoken words. It opens with the 1 hit from my project.]",
+    story: "[The decision story it comes from, for example: Decision 4, I decided to ...]",
+    images: [ /* {src: "images/M3-rev3-02.jpg", caption: "The final home screen"} */ ],
+    followup: "[The question it usually brings next]",
+    followupAnswer: "[How I would start answering it]"
+  },
+  {
+    main: true,
+    question: "Walk me through this project.",
+    type: "The first 5 minutes: hook, story, offer",
+    askedAs: "", checking: "", opening: "", answer: "", story: "", images: [], followup: "", followupAnswer: ""
+  },
+  {
+    main: true,
+    question: "You could have done this differently.",
+    type: "Feedback on 1 of my screens",
+    askedAs: "", checking: "", opening: "", answer: "", story: "", images: [], followup: "", followupAnswer: ""
+  },
+  {
+    main: true,
+    question: "Would the company not have thought of this already? How do you know it will work?",
+    type: "The challenge to a concept project",
+    askedAs: "", checking: "", opening: "", answer: "", story: "", images: [], followup: "", followupAnswer: ""
+  },
+  {
+    main: true,
+    question: "Why did you not build or test this?",
+    type: "Priorities, and work that got messy",
+    askedAs: "", checking: "", opening: "", answer: "", story: "", images: [], followup: "", followupAnswer: ""
+  },
+  /* More questions from the answer bank. Add as many as needed, with "main": false. */
+  {
+    main: false,
+    question: "[A question from the answer bank]",
+    type: "[Its type, for example Understanding users]",
+    askedAs: "", checking: "", opening: "", answer: "", story: "", images: [], followup: "", followupAnswer: ""
+  }
+];
+
+/* ===== the page logic (normally no need to change) ===== */
+(function(){
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("#kicker").textContent = PAGE.role ? "Interview preparation · " + PAGE.role : "Interview preparation";
+  $("#title").textContent = PAGE.project;
+  $("#sub").textContent = PAGE.name;
+  $("#howto").textContent = PAGE.howto;
+  document.title = PAGE.name + " · Interview Questions and Answers";
+  $("#links").innerHTML = (PAGE.links || []).filter(l => l.url).map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>').join("");
+  $("#foot").textContent = PAGE.name + " · " + PAGE.project;
+
+  let tab = "main";
+  function block(label, html){ return html ? '<div class="label">' + label + '</div>' + html : ""; }
+  function marked(s){ return esc(s).replace(/\[(YOUR WORDS|CHECK):([^\]]*)\]/g, function(m){ return '<span class="mark">' + m + '</span>'; }); }
+  function render(){
+    const term = $("#search").value.trim().toLowerCase();
+    let n = 0;
+    const html = QUESTIONS.map((q, i) => {
+      if (tab === "main" && !q.main) return "";
+      if (tab === "bank" && q.main) return "";
+      const text = [q.question, q.type, q.askedAs, q.checking, q.opening, q.answer, q.story, q.followup, q.followupAnswer].join(" ").toLowerCase();
+      if (term && text.indexOf(term) === -1) return "";
+      n++;
+      const imgs = (q.images || []).filter(x => x && x.src);
+      const shots = imgs.length ? '<div class="shots">' + imgs.map(x => '<figure class="shot"><img src="' + esc(x.src) + '" alt="' + esc(x.caption || "Screen") + '">' + (x.caption ? '<figcaption>' + esc(x.caption) + '</figcaption>' : '') + '</figure>').join("") + '</div>' : "";
+      const follow = q.followup ? '<div class="follow"><b>' + marked(q.followup) + '</b>' + marked(q.followupAnswer || "") + '</div>' : "";
+      return '<details class="q"' + (n === 1 ? ' open' : '') + '><summary><span class="num">' + (i + 1) + '</span><span class="qt">' + esc(q.question) + (q.type ? '<span class="qtype">' + esc(q.type) + '</span>' : '') + '</span></summary><div class="body">'
+        + block("Usually asked as", q.askedAs ? '<div class="asked">' + marked(q.askedAs) + '</div>' : "")
+        + block("What they are checking", q.checking ? '<div>' + marked(q.checking) + '</div>' : "")
+        + block("How I open", q.opening ? '<div class="opening">' + marked(q.opening) + '</div>' : "")
+        + block("My answer", q.answer ? '<div class="answer">' + marked(q.answer) + '</div>' : "")
+        + block("The story it comes from", q.story ? '<div class="story">' + marked(q.story) + '</div>' : "")
+        + block("The screens to open", shots)
+        + block("If they ask next", follow)
+        + '</div></details>';
+    }).join("");
+    $("#list").innerHTML = html || '<p class="sub">No question matches this search.</p>';
+  }
+  window.addEventListener("beforeprint", () => document.querySelectorAll("details.q").forEach(d => d.open = true));
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    tab = b.dataset.tab;
+    document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    render();
+  }));
+  $("#search").addEventListener("input", render);
+  $("#openAll").addEventListener("click", () => document.querySelectorAll("details.q").forEach(d => d.open = true));
+  $("#closeAll").addEventListener("click", () => document.querySelectorAll("details.q").forEach(d => d.open = false));
+  render();
+})();
+</script>
+</body>
+</html>

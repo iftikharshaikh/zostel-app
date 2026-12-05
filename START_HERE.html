@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start Here: Your Case Study Kit</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F1;--card:#fff;--ink:#1B1A18;--muted:#66635E;--line:#E6E1D8;--accent:#FF6229;--accent2:#FFB71A;--soft:#FFF1EA;--ok:#2F8F5B;--r:16px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Satoshi,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:36px 20px 90px}
+h1,h2,h3{font-family:"Clash Grotesk",Satoshi,Arial,sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(34px,7vw,54px);margin:6px 0 14px}
+h2{font-size:clamp(25px,4.6vw,32px);margin:0 0 10px}
+h3{font-size:20px;margin:22px 0 6px}
+.kicker{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lead{font-size:20px;color:#33302C}
+.progress{position:sticky;top:0;z-index:5;background:rgba(247,245,241,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -20px 26px;padding:10px 20px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.map a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.35}
+.map a b{display:block;font-family:"Clash Grotesk",Arial,sans-serif;font-weight:600;color:var(--accent);font-size:14px}
+section.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;margin:0 0 18px}
+.stephead{display:flex;gap:14px;align-items:flex-start}
+.stephead>div:last-child{flex:1;min-width:0}
+.n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--soft);color:var(--accent);font-family:"Clash Grotesk",Arial,sans-serif;font-weight:600;font-size:19px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.done-box{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted);cursor:pointer;user-select:none}
+.done-box input{width:20px;height:20px;accent-color:var(--ok)}
+section.step.done{border-color:#BFE3CD}
+section.step.done .n{background:#E3F4EA;color:var(--ok)}
+.why{background:var(--bg);border-radius:12px;padding:12px 16px;font-size:16px;color:#3A3732;margin:14px 0 0}
+.why b{color:var(--ink)}
+ol,ul{padding-left:22px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:9px 8px}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.tablewrap{overflow-x:auto}
+code,.file{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:#F1EEE8;border-radius:6px;padding:1px 6px}
+.prompt{position:relative;background:#1E1C1A;color:#F6F1E9;border-radius:12px;padding:16px 16px 16px 16px;margin:12px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.55;white-space:pre-wrap}
+.prompt .copy{position:absolute;top:10px;right:10px;font-family:Satoshi,Arial,sans-serif;font-size:13px;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.prompt .copy.ok{background:var(--ok)}
+.prompt .txt{display:block;padding-right:70px}
+.note{border-left:4px solid var(--accent2);background:#FFF8E6;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;font-size:16px}
+.big{background:var(--soft);border-radius:var(--r);padding:22px 24px;margin:26px 0}
+.big h2{color:var(--accent)}
+footer{margin-top:40px;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:17px}section.step{padding:20px 16px}.stephead{gap:10px}.n{width:36px;height:36px;font-size:17px}.prompt{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="progress"><span id="ptext">0 of 10 steps done</span><div class="bar"><i id="pbar"></i></div></div>
+
+<div class="kicker">Your Case Study Kit</div>
+<h1>Start Here</h1>
+<p class="lead">You have finished your project, and every screen, interview, test and decision of it sits in your workbook. This kit helps you turn all of that into 5 types of case studies with your own Claude, in your own words and in your own style. Go through the steps below in order, and tick each step when you finish it.</p>
+
+<div class="map">
+  <a href="#s1"><b>Step 1</b>See what is in the kit</a>
+  <a href="#s2"><b>Step 2</b>Make 1 Claude project</a>
+  <a href="#s3"><b>Step 3</b>Add your files</a>
+  <a href="#s4"><b>Step 4</b>Run the Build chat</a>
+  <a href="#s5"><b>Step 5</b>Long format</a>
+  <a href="#s6"><b>Step 6</b>Presentation</a>
+  <a href="#s7"><b>Step 7</b>Video</a>
+  <a href="#s8"><b>Step 8</b>Micro case studies</a>
+  <a href="#s9"><b>Step 9</b>Verbal case study</a>
+  <a href="#s10"><b>Step 10</b>Put everything in its place</a>
+</div>
+
+<div class="big">
+  <h2>Why there are 5 types of case studies</h2>
+  <p>A UX designer studies the journey of a user before designing for them. In the same way, before you make your case studies, it helps to see the journey of a recruiter, because a recruiter meets you at 5 different moments, and a different type of case study works at each moment.</p>
+  <div class="tablewrap"><table>
+    <tr><th>The moment</th><th>What the recruiter is thinking</th><th>What works here</th></tr>
+    <tr><td>Discovery</td><td>"Who is this?"</td><td>Micro case studies: LinkedIn posts, each about 1 decision, 1 iteration or 1 moment</td></tr>
+    <tr><td>Scan (the first 30 seconds)</td><td>"Is this person worth my time?"</td><td>Your video case study, pinned on your LinkedIn profile and in your portfolio, and a quick scroll through your long format</td></tr>
+    <tr><td>Deep review</td><td>"Should I interview this person? What will I ask?"</td><td>The video first, then your long format, read properly</td></tr>
+    <tr><td>Portfolio round</td><td>"Show me how you think"</td><td>Your presentation case study, presented live by you</td></tr>
+    <tr><td>Conversation</td><td>"Talk to me"</td><td>Your verbal case study, in every interview conversation</td></tr>
+  </table></div>
+  <p>You are not making 5 separate things from nothing. Every type is built from the same decision stories of your project. In the Build chat, Claude helps you write those stories once. Then each type only puts the same stories together in a different way.</p>
+</div>
+
+<section class="step" id="s1"><div class="stephead"><div class="n">1</div><div>
+<h2>See what is in the kit</h2>
+<p>You downloaded this kit from your workbook as 1 zip, and you opened it as 1 folder. Everything inside it is made for your project. Some files your workbook made from your own work, and some files are the instructions Claude follows.</p>
+<div class="tablewrap"><table>
+<tr><th>File</th><th>What it is</th></tr>
+<tr><td><span class="file">My_Complete_Workbook_for_Claude.html</span></td><td>Your whole workbook, every milestone and every step, written so Claude can read it. Every image is replaced by a line with its label, like [Image M3-rev3-02: ...]</td></tr>
+<tr><td><span class="file">images/</span></td><td>Every screen and picture from your workbook as a real image file, named by the same label, so Claude can place your real screens</td></tr>
+<tr><td><span class="file">My_Style_Guide.md</span> and the 2 <span class="file">My_Style_Tokens</span> files</td><td>Your own style guide, made from your mood board. Claude uses it so that every case study you make looks like you</td></tr>
+<tr><td><span class="file">How_I_Speak.md</span></td><td>The transcript of the voice note you recorded about your project. Claude uses it so that every line sounds like you</td></tr>
+<tr><td><span class="file">0_Build_Chat.md</span></td><td>The instructions for your first chat, which writes your decision stories and everything else once, as 1 file called your Case Study Source</td></tr>
+<tr><td><span class="file">1_Long_Format.md</span> to <span class="file">5_Verbal.md</span></td><td>The instructions for 1 chat per type: the long format, the presentation, the video, the micro case studies and the verbal case study</td></tr>
+<tr><td><span class="file">Interview_QnA_Template.html</span></td><td>An empty question and answer page. In the verbal case study chat, Claude fills it with your own answers from your own decision stories</td></tr>
+<tr><td><span class="file">explainer-video-kit/</span></td><td>The guide your AI follows to build your video case study and your animated posters with HyperFrames on your laptop</td></tr>
+</table></div>
+<p class="why"><b>Why your own style guide and your own voice note are inside:</b> an AI tends to design and write in the same way for everyone. If you and your batchmates use the same AI without your own style and voice, your case studies end up looking and sounding alike, and a recruiter who has seen 20 of them notices it at once. Your style guide and your voice note make your case studies yours.</p>
+<label class="done-box"><input type="checkbox" data-step="1"> I have seen what is in my kit</label>
+</div></div></section>
+
+<section class="step" id="s2"><div class="stephead"><div class="n">2</div><div>
+<h2>Make 1 Claude project for your case studies</h2>
+<p>You are going to make your case studies over many chats: 1 Build chat, and then 1 chat for each type. A Claude project keeps all your files and all these chats in 1 place, so every new chat can read your files without you uploading them again.</p>
+<ol>
+<li>Open Claude (the website claude.ai or the desktop app) and sign in. A paid plan, like Pro, is best for this work, because these chats read a lot of material.</li>
+<li>In the left sidebar, open <b>Projects</b>, and create a new project.</li>
+<li>Name it after your project, for example "My Case Study".</li>
+<li>Open the project's instructions (the place where you can tell Claude how to work in every chat of this project), and paste this:</li>
+</ol>
+<div class="prompt"><span class="txt">Before you do anything in any chat of this project, read the kit file I name in my first message and follow it. Write everything for me in my own words, from my own files, in my own style from My_Style_Guide.md and my own voice from How_I_Speak.md. Never invent anything about my project. Everything you give me is a first draft that I will change until it is fully mine.</span><button class="copy">Copy</button></div>
+<div class="note">You can do all of this in ChatGPT as well, in the same way: make a project there, add the same files, and use the same messages.</div>
+<label class="done-box"><input type="checkbox" data-step="2"> I have made my project and pasted the instructions</label>
+</div></div></section>
+
+<section class="step" id="s3"><div class="stephead"><div class="n">3</div><div>
+<h2>Add your files to the project</h2>
+<p>Now add the files from your kit folder to the project's files (the place where a project keeps its documents).</p>
+<ol>
+<li>Add these files: <span class="file">My_Complete_Workbook_for_Claude.html</span>, <span class="file">How_I_Speak.md</span>, <span class="file">My_Style_Guide.md</span>, <span class="file">My_Style_Tokens.css</span>, <span class="file">0_Build_Chat.md</span>, <span class="file">1_Long_Format.md</span>, <span class="file">2_Presentation.md</span>, <span class="file">3_Video.md</span>, <span class="file">4_Micro.md</span>, <span class="file">5_Verbal.md</span> and <span class="file">Interview_QnA_Template.html</span>.</li>
+<li>Add your images too, if the project lets you add them. If your images folder is very big, add only your main screens (the final journey and the before and after screens of your decisions). Claude will ask you for any other image by its label when it needs it, and you can upload that image in the chat.</li>
+<li>Keep the <span class="file">explainer-video-kit</span> folder on your laptop. You need it later, in a different place, for your video.</li>
+</ol>
+<p class="why"><b>Why you add the instruction files to the project:</b> each chat follows 1 of them. When a chat opens, Claude finds the right file in the project, so you only type 1 short message to start each chat.</p>
+<label class="done-box"><input type="checkbox" data-step="3"> I have added my files</label>
+</div></div></section>
+
+<section class="step" id="s4"><div class="stephead"><div class="n">4</div><div>
+<h2>Run the Build chat first</h2>
+<p>This is the most important chat of the kit. Claude reads your whole workbook and your voice note, finds the peak of your experience (the 1 moment of your design where most of the value is), lists every decision you took (usually 20 to 30, which surprises most students), and helps you write 7 to 10 of them as decision stories. At the end it gives you 1 file, your <b>Case Study Source</b>. Every later chat starts from this 1 file, so your decision stories stay the same in every type.</p>
+<p>Open a new chat inside your project, and send this:</p>
+<div class="prompt"><span class="txt">Follow 0_Build_Chat.md. My files are in this project: my complete workbook, How_I_Speak.md, my style guide and my images.</span><button class="copy">Copy</button></div>
+<ol>
+<li>Claude works with you in 5 rounds, and saves the result of each round as a file for you. After each round, read what it gives you, correct any fact that is wrong, and answer its questions in 1 message.</li>
+<li>When Claude asks you something about your project, answer by speaking, with the microphone on your keyboard or voice typing, as if you are telling a friend. Your natural words are exactly what makes your case studies sound like you.</li>
+<li>When Claude gives you <span class="file">Case_Study_Source.md</span>, read it fully, correct anything wrong, and add it to your project's files.</li>
+</ol>
+<p class="why"><b>Why this chat comes first:</b> if each chat worked out your decisions by itself, 2 chats could tell the same decision in 2 different ways, and your long format and your presentation would not match. With 1 Case Study Source, every type tells the same stories.</p>
+<label class="done-box"><input type="checkbox" data-step="4"> My Case Study Source is ready and saved in my project</label>
+</div></div></section>
+
+<section class="step" id="s5"><div class="stephead"><div class="n">5</div><div>
+<h2>Make your long format case study</h2>
+<p>Your Case Study Source is ready. Now you make your long format case study, your project page that a recruiter reads when you are not in the room. It has 2 jobs: when a recruiter scrolls it for 30 seconds, the layout shows how much work you did, and when they read it properly, the decision stories show how you think.</p>
+<p>Open a new chat inside your project, and send this:</p>
+<div class="prompt"><span class="txt">Follow 1_Long_Format.md. My Case Study Source, my style guide, How_I_Speak.md and my images are in this project.</span><button class="copy">Copy</button></div>
+<ol>
+<li>Claude drafts the page with you in 3 parts. After each part, change every line that does not sound like you, and send your version back.</li>
+<li>At the end, Claude builds it as 1 page in your own style. Open it on your laptop and on your phone.</li>
+<li>Keep changing it until it matches what you want to show and how you want it to look.</li>
+</ol>
+<label class="done-box"><input type="checkbox" data-step="5"> My long format case study is done</label>
+</div></div></section>
+
+<section class="step" id="s6"><div class="stephead"><div class="n">6</div><div>
+<h2>Make your presentation case study</h2>
+<p>Your long format is ready. Now you make the presentation you will present live in the portfolio round of an interview. It is made for presenting, and not for reading: your prototype plays on the left, short cues sit on the right, and everything you say lives in the presenter notes. Each decision slide takes 1 part of your screen, pulls it out, and shows what changed and what backs it.</p>
+<div class="prompt"><span class="txt">Follow 2_Presentation.md. My Case Study Source, my style guide, How_I_Speak.md, my long format case study and my images are in this project. My prototype link is: PASTE YOUR PROTOTYPE LINK.</span><button class="copy">Copy</button></div>
+<ol>
+<li>Present it once out loud, recording yourself on your phone, and give Claude the transcript. Claude tells you where you lost the thread, using your own spoken lines.</li>
+<li>Practise the questions Claude asks after the presentation, by speaking your answers.</li>
+</ol>
+<label class="done-box"><input type="checkbox" data-step="6"> My presentation is done and I have practised it once</label>
+</div></div></section>
+
+<section class="step" id="s7"><div class="stephead"><div class="n">7</div><div>
+<h2>Make your video case study</h2>
+<p>Your presentation is ready. Now you make a short video of about 2 minutes, with your own face and voice, built on 1 story: the most important decision of your project. It opens on your peak screen and makes people curious enough to open your long format. You pin it on your LinkedIn profile and put it at the top of your portfolio, so people see your work the moment they open your page. It is never a walk through your whole project.</p>
+<h3>Part A: the script, in your project</h3>
+<div class="prompt"><span class="txt">Follow 3_Video.md and write the script of my video case study with me, from my own words. My Case Study Source, my style guide and How_I_Speak.md are in this project.</span><button class="copy">Copy</button></div>
+<h3>Part B: record yourself</h3>
+<p>Record in 1 sitting, in landscape, with your face lit from the front and the camera at eye level. If you slip on a line, pause and say that line again from the start, without stopping the recording.</p>
+<h3>Part C: build the video on your laptop</h3>
+<ol>
+<li>Make a folder called <span class="file">explainer-video</span> inside your Downloads folder.</li>
+<li>Put these inside it: your <span class="file">script.txt</span>, your recording, your <span class="file">images</span> folder, your <span class="file">My_Style_Guide.md</span>, and the whole <span class="file">explainer-video-kit</span> folder.</li>
+<li>Open a new chat in your AI desktop app, connect the <span class="file">explainer-video</span> folder to it (the same way as your earlier project video), and send this:</li>
+</ol>
+<div class="prompt"><span class="txt">Read explainer-video-kit/EXPLAINER_START_HERE.md first, and follow it. Make my video case study of about 2 minutes from my script, my recording and my real screens in this folder, in the style of My_Style_Guide.md.</span><button class="copy">Copy</button></div>
+<p>Watch the preview, send all your notes in 1 message with the times (for example "At 0:42 the screen comes before I say it"), and say "Everything is final" only when you are completely happy, because the render takes time and happens only once.</p>
+<label class="done-box"><input type="checkbox" data-step="7"> My video case study is done</label>
+</div></div></section>
+
+<section class="step" id="s8"><div class="stephead"><div class="n">8</div><div>
+<h2>Make your micro case studies</h2>
+<p>Your video is ready. Now every decision that did not go into your long format, your presentation or your video becomes a micro case study: a LinkedIn post about 1 decision, 1 iteration or 1 moment, as a text post, an animated poster or a short video of you. You post them on a calendar, about 1 a day for a month.</p>
+<div class="prompt"><span class="txt">Follow 4_Micro.md. My Case Study Source, my style guide and How_I_Speak.md are in this project. My start date is YOUR START DATE, and I can post EVERY DAY / 5 DAYS A WEEK.</span><button class="copy">Copy</button></div>
+<ol>
+<li>Claude first makes a plan of about 30 posts. Change it until you are happy with it.</li>
+<li>Claude drafts the posts in batches. Rewrite every post in your own words before you post it.</li>
+<li>For an animated poster, use the same <span class="file">explainer-video</span> folder setup as your video, and send the poster plan Claude gave you.</li>
+</ol>
+<div class="note">Your first post usually gets many likes, because your friends and your own network react to it. From the next posts the likes usually drop, and many students lose heart and stop there. This drop is the first part of how the reach grows: when you keep posting, LinkedIn starts showing your posts to new people who do not know you yet. The likes are fewer, but now they come from strangers, which means your work is travelling. So keep going, and keep every post about something real in your project.</div>
+<label class="done-box"><input type="checkbox" data-step="8"> My post plan is ready and my first posts are rewritten in my words</label>
+</div></div></section>
+
+<section class="step" id="s9"><div class="stephead"><div class="n">9</div><div>
+<h2>Prepare your verbal case study</h2>
+<p>Your posts are planned. Now you prepare everything you say about your project in a conversation: "tell me about yourself", the first 5 minutes of a project walkthrough, and the answers to the 5 interview questions that come up in almost every UX design interview, each answered from your own decision stories. Claude fills your question and answer page with your answers, and then runs a mock interview with you.</p>
+<div class="prompt"><span class="txt">Follow 5_Verbal.md. My Case Study Source, my style guide, How_I_Speak.md and Interview_QnA_Template.html are in this project. I want to reach THE KIND OF ROLE AND COMPANY YOU WANT.</span><button class="copy">Copy</button></div>
+<p>Before every real interview, open a new chat in the project and send this:</p>
+<div class="prompt"><span class="txt">I have an interview with COMPANY NAME for the role ROLE. Follow 5_Verbal.md, read my question and answer page, and run 1 round of mock interview with me.</span><button class="copy">Copy</button></div>
+<label class="done-box"><input type="checkbox" data-step="9"> My question and answer page is filled and I have done 2 rounds of mock interview</label>
+</div></div></section>
+
+<section class="step" id="s10"><div class="stephead"><div class="n">10</div><div>
+<h2>Put everything in its place</h2>
+<p>All 5 types are ready. Each 1 does its job only when it sits where the recruiter meets it, so put them in place, and add their links in your workbook.</p>
+<div class="tablewrap"><table>
+<tr><th>Piece</th><th>Where it goes</th></tr>
+<tr><td>Video case study</td><td>Posted on LinkedIn and pinned first in your Featured section. Also at the top (the hero) of your portfolio, as the most recent video of your most recent project, and near the top of your long format</td></tr>
+<tr><td>Long format case study</td><td>Your project page in your portfolio, and pinned in your LinkedIn Featured section</td></tr>
+<tr><td>Presentation</td><td>On your laptop, ready to present in any portfolio round, and linked from your long format</td></tr>
+<tr><td>Micro case studies</td><td>Your LinkedIn posts, on your calendar. Update your headline and your about section before the first 1</td></tr>
+<tr><td>Question and answer page</td><td>On your phone, to read before every interview</td></tr>
+</table></div>
+<label class="done-box"><input type="checkbox" data-step="10"> Everything is in its place and the links are in my workbook</label>
+</div></div></section>
+
+<div class="big">
+  <h2>When something sounds like an AI and not like you</h2>
+  <p>Send this in the same chat, and Claude will use your own words:</p>
+  <div class="prompt"><span class="txt">This line does not sound like me: PASTE THE LINE. Do not rewrite it yourself. Ask me how I would say it, and use my answer.</span><button class="copy">Copy</button></div>
+  <h2>When you reach a usage limit</h2>
+  <p>Nothing is lost, because your files are in the project. When you come back, send this in the same chat:</p>
+  <div class="prompt"><span class="txt">Continue. Read the kit file we were working on and my saved files again, tell me where we stopped, and carry on from there.</span><button class="copy">Copy</button></div>
+</div>
+
+<div class="big" style="background:#fff;border:1px solid var(--line)">
+  <h2>The 1 thing to remember in every chat</h2>
+  <p>Everything Claude gives you is a first draft. Change it, again and again, until it matches what you want to say and how you want it to look, and until nothing in it feels like it came from an AI. Read every line out loud, and change every line you would never say like that. The decisions in your project are yours, and your case studies should feel completely yours too.</p>
+</div>
+
+<footer>Your Case Study Kit</footer>
+</div>
+
+<script>
+(function(){
+  var KEY = "case-study-kit-steps";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { saved = {}; }
+  var boxes = document.querySelectorAll('.done-box input');
+  function update(){
+    var n = 0;
+    boxes.forEach(function(b){
+      var s = b.closest('section.step');
+      if (b.checked) { n++; s.classList.add('done'); } else { s.classList.remove('done'); }
+    });
+    document.getElementById('ptext').textContent = n + " of " + boxes.length + " steps done";
+    document.getElementById('pbar').style.width = (100 * n / boxes.length) + "%";
+  }
+  boxes.forEach(function(b){
+    if (saved[b.dataset.step]) b.checked = true;
+    b.addEventListener('change', function(){
+      saved[b.dataset.step] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      update();
+    });
+  });
+  update();
+  document.querySelectorAll('.prompt .copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.parentNode.querySelector('.txt').innerText;
+      function ok(){ btn.textContent = "Copied"; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = "Copy"; btn.classList.remove('ok'); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(ok, function(){ fallback(t); ok(); });
+      } else { fallback(t); ok(); }
+    });
+  });
+  function fallback(t){
+    var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch(e) {} document.body.removeChild(a);
+  }
+})();
+</script>
+</body>
+</html>

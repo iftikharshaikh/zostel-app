@@ -1,0 +1,18 @@
+{
+  "colours": {
+    "background": "#FFFFFF",
+    "text": "#1C1C1C",
+    "main": "#202122",
+    "accent": "#0244ED",
+    "soft": "#EFF0F5"
+  },
+  "fonts": {
+    "headings": "Figtree",
+    "text": "Figtree"
+  },
+  "radius": "10px",
+  "space": "Airy, with a lot of space",
+  "texture": "Flat colour",
+  "screens": "Tilted and layered",
+  "words": []
+}
